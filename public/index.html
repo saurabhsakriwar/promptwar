@@ -1,51 +1,105 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2e7d32">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg">
-<title>Fasal Doctor</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2e7d32"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Fasal Saathi</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f9ee;color:#1b2b1b;font-size:20px;line-height:1.4}
-header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0;font-size:24px}
-#lang{background:#fff;color:#2e7d32;border:0;border-radius:8px;padding:8px 14px;font-size:18px;font-weight:700}
-main{padding:16px;max-width:560px;margin:auto}
-#net{display:none;background:#fff3cd;border:2px solid #f0ad00;border-radius:10px;padding:10px;margin-bottom:12px;font-size:18px}
-.big{display:block;width:100%;border:0;border-radius:16px;padding:22px;font-size:24px;font-weight:700;background:#2e7d32;color:#fff;margin:12px 0}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f9ee;color:#1b2b1b;font-size:18px;line-height:1.4;padding-bottom:76px}
+header{background:#2e7d32;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px}
+#lang{background:#fff;color:#2e7d32;border:0;border-radius:8px;padding:8px 12px;font-size:16px;font-weight:700}
+main{padding:14px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:2px solid #cfe5c8;z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:12px;color:#3c4f3c}
+nav button span{display:block;font-size:22px}
+nav button.on{color:#2e7d32;font-weight:800;background:#e8f5e3}
+#net{display:none;background:#fff3cd;border:2px solid #f0ad00;border-radius:10px;padding:8px;margin-bottom:10px;font-size:16px}
+.tab{display:none}.tab.on{display:block}
+.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002}
+.big{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:20px;font-weight:700;background:#2e7d32;color:#fff;margin:10px 0;text-align:center}
 .big.alt{background:#fff;color:#2e7d32;border:3px solid #2e7d32}
-.hint{font-size:18px;color:#3c4f3c}
-#preview{width:100%;border-radius:14px;display:none;margin:10px 0}
-#status{font-size:22px;font-weight:700;text-align:center;margin:14px 0}
-.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}
-.tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:17px;font-weight:700;color:#fff}
+.sm{border:0;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;background:#2e7d32;color:#fff}
+.sm.alt{background:#e8f5e3;color:#2e7d32}
+label{display:block;font-weight:700;margin-top:10px;font-size:16px}
+input,select{width:100%;padding:12px;font-size:18px;border:2px solid #b9d6b0;border-radius:10px;background:#fff}
+.hint{font-size:15px;color:#3c4f3c}
+.demo{display:inline-block;background:#ede7f6;color:#4527a0;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:800}
+.est{background:#fff3cd;border-radius:8px;padding:8px;font-size:15px;margin:8px 0}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:14px;font-weight:700;color:#fff}
 .low{background:#2e7d32}.medium{background:#e69500}.high{background:#c62828}
-h2{margin:6px 0;font-size:26px}
-ol{padding-left:24px}li{margin:8px 0}
-.warn{background:#fff3cd;border-radius:10px;padding:10px;font-size:18px}
-#queue .item{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:18px}
-#queue img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+h2{margin:4px 0;font-size:22px}h3{margin:10px 0 4px;font-size:18px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+dl{margin:6px 0}dt{font-weight:700;font-size:15px;margin-top:6px;color:#2e7d32}dd{margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.chk input{width:26px;height:26px;margin-top:2px;flex:none}
+.bar{background:#dcedd6;border-radius:8px;height:12px;overflow:hidden}.bar i{display:block;height:100%;background:#2e7d32}
+#preview{width:100%;border-radius:12px;display:none;margin:8px 0}
 input[type=file]{display:none}
-</style>
-</head>
-<body>
-<header><h1>🌿 <span data-t="title">Fasal Doctor</span></h1><button id="lang">हिन्दी</button></header>
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #e0e8dc;padding:6px 4px;text-align:left}
+.spin{text-align:center;font-weight:700;padding:12px}
+a{color:#1b5e20}
+</style></head><body>
+<header><h1>🌿 <span data-t="title"></span></h1><button id="lang">हिन्दी</button></header>
 <main>
-  <div id="net"></div>
-  <p class="hint" data-t="intro">Take a close photo of one sick leaf in daylight. We tell you the problem and what to do.</p>
-  <label class="big" for="cam" data-t="take" style="text-align:center">📷 Take leaf photo</label>
-  <input id="cam" type="file" accept="image/*" capture="environment">
-  <label class="big alt" for="gal" data-t="pick" style="text-align:center">🖼️ Choose from gallery</label>
-  <input id="gal" type="file" accept="image/*">
-  <img id="preview" alt="">
-  <div id="status"></div>
-  <div id="result"></div>
-  <div id="queue"></div>
-  <p class="hint" data-t="foot">This is guidance, not a lab test. For bad damage, ask your Krishi Vigyan Kendra or agriculture officer. Kisan Call Centre: 1800-180-1551 (free).</p>
+<div id="net"></div>
+
+<section class="tab on" id="tab-crops">
+ <h2 data-t="t_crops"></h2><p class="hint" data-t="crops_intro"></p>
+ <form id="rform" class="card">
+  <label data-t="f_name"></label><input name="name">
+  <div class="row"><div><label data-t="f_district"></label><input name="district" required placeholder="Gaya"></div><div><label data-t="f_village"></label><input name="village"></div></div>
+  <div class="row"><div><label data-t="f_land"></label><input name="land" required placeholder="2 acres"></div><div><label data-t="f_budget"></label><input name="budget" placeholder="Rs 50,000"></div></div>
+  <label data-t="f_soil"></label><select name="soil"><option>Alluvial / loamy</option><option>Sandy</option><option>Clay</option><option>Sandy loam</option><option>Not sure</option></select>
+  <label data-t="f_ph"></label><input name="ph" placeholder="6.5">
+  <div class="row"><div><label data-t="f_irr"></label><select name="irrigation"><option>Tubewell / borewell</option><option>Canal</option><option>Pond</option><option>Rain only</option><option>Drip available</option></select></div>
+  <div><label data-t="f_exp"></label><select name="experience"><option>Beginner</option><option>1-5 years</option><option>5+ years</option></select></div></div>
+  <label data-t="f_cur"></label><input name="current_crops" placeholder="Rice, wheat">
+  <label data-t="f_cat"></label><select name="category"><option>Any</option><option>Fruits</option><option>Vegetables</option><option>Flowers</option><option>Mushroom</option><option>Spices</option></select>
+  <button class="big" data-t="go_reco"></button>
+ </form>
+ <div id="rout"></div>
+</section>
+
+<section class="tab" id="tab-guide">
+ <h2 data-t="t_guide"></h2><div id="gout"></div>
+</section>
+
+<section class="tab" id="tab-doctor">
+ <h2 data-t="t_doc"></h2><p class="hint" data-t="doc_intro"></p>
+ <label class="big" for="cam" data-t="take"></label><input id="cam" type="file" accept="image/*" capture="environment">
+ <label class="big alt" for="gal" data-t="pick"></label><input id="gal" type="file" accept="image/*">
+ <img id="preview" alt=""><div id="dstatus" class="spin"></div><div id="dout"></div><div id="dqueue"></div>
+</section>
+
+<section class="tab" id="tab-market">
+ <h2 data-t="t_mkt"></h2><p class="hint" data-t="mkt_intro"></p>
+ <div id="mout"></div>
+ <form id="sform" class="card"><h3 data-t="add_supply"></h3>
+  <div class="row"><div><label data-t="f_name"></label><input name="farmer"></div><div><label data-t="f_district"></label><input name="district"></div></div>
+  <div class="row"><div><label data-t="crop"></label><input name="crop" required placeholder="Strawberry"></div><div><label data-t="qty"></label><input name="qty" type="number" min="1" required></div></div>
+  <div class="row"><div><label data-t="grade"></label><select name="grade"><option>A</option><option selected>B</option><option>C</option></select></div><div><label data-t="harvest"></label><input name="harvest" type="date"></div></div>
+  <button class="big" data-t="submit"></button></form>
+ <form id="bform" class="card"><h3 data-t="add_buyer"></h3>
+  <div class="row"><div><label data-t="buyer"></label><input name="buyer"></div><div><label data-t="loc"></label><input name="location"></div></div>
+  <div class="row"><div><label data-t="crop"></label><input name="crop" required></div><div><label data-t="qty"></label><input name="qty" type="number" min="1" required></div></div>
+  <div class="row"><div><label data-t="grade"></label><select name="grade"><option>A</option><option selected>B</option><option>C</option></select></div><div><label data-t="date"></label><input name="date" type="date"></div></div>
+  <label data-t="price"></label><input name="price" placeholder="Rs/kg">
+  <button class="big" data-t="submit"></button></form>
+ <div id="mine"></div>
+</section>
+
+<section class="tab" id="tab-news">
+ <h2 data-t="t_news"></h2><p class="hint" data-t="news_intro"></p>
+ <div class="card"><label data-t="f_district"></label><div class="row"><input id="wd" placeholder="Gaya"><button id="wgo" class="sm" data-t="weather" style="flex:none"></button></div><div id="wout"></div></div>
+ <div class="card"><h3 data-t="sources"></h3><ul id="src"></ul><p class="est" data-t="no_live"></p></div>
+</section>
+<p class="hint" data-t="foot" style="margin-top:20px"></p>
 </main>
-<script src="/app.js"></script>
-</body>
-</html>
+<nav>
+ <button data-tab="crops" class="on"><span>🌱</span><b data-t="n_crops"></b></button>
+ <button data-tab="guide"><span>📅</span><b data-t="n_guide"></b></button>
+ <button data-tab="doctor"><span>🩺</span><b data-t="n_doc"></b></button>
+ <button data-tab="market"><span>🤝</span><b data-t="n_mkt"></b></button>
+ <button data-tab="news"><span>📰</span><b data-t="n_news"></b></button>
+</nav>
+<script src="/app.js"></script></body></html>
