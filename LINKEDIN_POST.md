@@ -13,7 +13,7 @@ It works in English and Hindi. Real weather is live. Demo data is labelled DEMO,
 
 Built with Google Gemini, Node.js and a lightweight PWA.
 
-Live: LIVE_LINK
+Live: https://fasal-saathi-ycjz.onrender.com
 Code: https://github.com/saurabhsakriwar/fasal-doctor
 
 #PromptWars #AgriTech #Bihar #GoogleGemini #BuildInPublic
