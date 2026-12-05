@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2e7d32">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<title>Fasal Doctor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f9ee;color:#1b2b1b;font-size:20px;line-height:1.4}
+header{background:#2e7d32;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:24px}
+#lang{background:#fff;color:#2e7d32;border:0;border-radius:8px;padding:8px 14px;font-size:18px;font-weight:700}
+main{padding:16px;max-width:560px;margin:auto}
+#net{display:none;background:#fff3cd;border:2px solid #f0ad00;border-radius:10px;padding:10px;margin-bottom:12px;font-size:18px}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:22px;font-size:24px;font-weight:700;background:#2e7d32;color:#fff;margin:12px 0}
+.big.alt{background:#fff;color:#2e7d32;border:3px solid #2e7d32}
+.hint{font-size:18px;color:#3c4f3c}
+#preview{width:100%;border-radius:14px;display:none;margin:10px 0}
+#status{font-size:22px;font-weight:700;text-align:center;margin:14px 0}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}
+.tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:17px;font-weight:700;color:#fff}
+.low{background:#2e7d32}.medium{background:#e69500}.high{background:#c62828}
+h2{margin:6px 0;font-size:26px}
+ol{padding-left:24px}li{margin:8px 0}
+.warn{background:#fff3cd;border-radius:10px;padding:10px;font-size:18px}
+#queue .item{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:18px}
+#queue img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<header><h1>🌿 <span data-t="title">Fasal Doctor</span></h1><button id="lang">हिन्दी</button></header>
+<main>
+  <div id="net"></div>
+  <p class="hint" data-t="intro">Take a close photo of one sick leaf in daylight. We tell you the problem and what to do.</p>
+  <label class="big" for="cam" data-t="take" style="text-align:center">📷 Take leaf photo</label>
+  <input id="cam" type="file" accept="image/*" capture="environment">
+  <label class="big alt" for="gal" data-t="pick" style="text-align:center">🖼️ Choose from gallery</label>
+  <input id="gal" type="file" accept="image/*">
+  <img id="preview" alt="">
+  <div id="status"></div>
+  <div id="result"></div>
+  <div id="queue"></div>
+  <p class="hint" data-t="foot">This is guidance, not a lab test. For bad damage, ask your Krishi Vigyan Kendra or agriculture officer. Kisan Call Centre: 1800-180-1551 (free).</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

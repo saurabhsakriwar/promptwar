@@ -1,0 +1,9 @@
+{
+  "name": "fasal-doctor",
+  "version": "1.0.0",
+  "description": "Crop disease and pest diagnosis from a leaf photo, for Bihar farmers with basic phones and patchy internet.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
