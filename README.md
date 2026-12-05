@@ -1,54 +1,71 @@
-# Fasal Doctor (फसल डॉक्टर)
+# Fasal Saathi (फसल साथी)
 
-A photo-based crop doctor for Bihar farmers. Take a picture of a sick leaf, get the likely disease or pest and simple, cheap steps to fix it. Built for basic Android phones and weak internet.
+An AI farming companion for Bihar farmers, built for **PromptWars x Quad Patna, AgriTech Bihar**. It covers the whole crop cycle in a thin, working form: what to grow, a week-by-week guide, a crop photo doctor, and a board to sell together. Mobile-first, big buttons, English and Hindi, works on weak internet.
 
-Built for PromptWars x Quad Patna, AgriTech Bihar. Crop cycle stage: **Growing, pests and disease**.
+## The problem
 
-## Problem
+A farmer in Bihar makes hundreds of decisions with incomplete information: what to grow beyond rice and wheat, what to do this week, what is wrong with a leaf, and who will buy a small harvest at a fair price. Phones are basic, data is patchy, and advice is far away.
 
-A farmer in Bihar who sees spots, curling or holes on a leaf often has no one to ask. The nearest agriculture officer is far, the shop owner may sell the wrong spray, and waiting a week can lose the crop. Phones are basic, data is patchy, and many farmers prefer Hindi.
+## What it does
 
-## Solution
+| Part | What the farmer gets |
+|---|---|
+| **Crops** | Fill a short land form (district, land size, soil, water, budget). Gemini suggests 3 alternative crops with season, soil and climate, investment, planting material, water, duration, yield, markets, risks, and a revenue and profit range. A comparison table sits under the cards. Every figure is labelled an estimate. |
+| **My Crops** | Pick a crop and planting date. Gemini writes a crop-specific 12-week plan: stage, what is happening, tasks with tick boxes, irrigation, nutrients, pests to watch, precautions, next week. Dashboard shows crop day, current week and stage, done and pending tasks, expected harvest window. Several crops can be tracked. |
+| **Doctor** | Photo of a leaf gives possible causes with likelihood, safe first steps, and a plain statement of uncertainty. It never claims a confirmed diagnosis and points to the KVK or Kisan Call Centre (1800-180-1551). |
+| **Market** | Farmers add produce (crop, kg, grade, harvest date). Buyers add a requirement. The server pools supply across districts, applies the quality grade, and shows if the order can be filled or how many kg are short. The planned logistics steps are listed. |
+| **Updates** | Real 5 day weather for a district (Open-Meteo) and links to official sources (AGMARKNET, e-NAM, IMD, ICAR, data.gov.in). |
 
-Open the link, tap one big button, take a photo of the leaf. In a few seconds the app shows:
+## Honesty rules in the product
 
-- the crop and the likely problem, with how sure it is
-- a risk level (low, medium, high)
-- 3 to 5 short steps, cheapest and local options first (neem oil, removing infected leaves, spacing, water control), a named spray with dose only when really needed
-- a safety line and when to call the Kisan Call Centre (1800-180-1551) or the nearest Krishi Vigyan Kendra
+- Estimates are labelled as estimates. No guaranteed profit.
+- Government schemes: the AI is told not to invent any, and the app tells the farmer to confirm with the district agriculture office.
+- The market board seed rows are marked **DEMO**. They are samples, not real people or prices.
+- Live mandi prices, scheme feeds and disease alerts are **not connected** and the app says so. Nothing is faked.
 
-If the photo is not a plant or is too unclear, the app says so and asks for a better photo instead of guessing. English and Hindi, one tap to switch.
+## Offline and weak network
+
+- PWA with a service worker: the app opens with no internet after the first visit and can be added to the home screen.
+- Crops and task ticks are stored on the phone (localStorage).
+- Crop Doctor shrinks photos to about 1000 px JPEG. If the network is down or the request fails, the photo is saved in IndexedDB and sent automatically when the phone is back online.
 
 ## How it works
 
-1. The phone shrinks the photo to about 1000 px JPEG (small upload, works on 2G/3G).
-2. The browser sends it to our `/api/diagnose` endpoint.
-3. The server adds a farmer-friendly prompt and calls the Google Gemini vision model, asking for strict JSON.
-4. The app renders the JSON as big, plain cards.
+Browser (vanilla JS) calls a small Node server. The server holds the `GEMINI_API_KEY` environment variable, adds a Bihar-specific prompt with strict JSON output, calls Gemini, and returns JSON. The key is never in the browser or this repo.
 
-The Gemini API key lives only on the server as the `GEMINI_API_KEY` environment variable. It is never in the browser code or this repo.
-
-## Offline and weak network behavior
-
-- It is a PWA. A service worker caches the app shell, so it opens with no internet after the first visit and can be added to the home screen.
-- If there is no network (or the request fails or times out), the photo is saved in the phone's IndexedDB queue and the screen says so in plain words.
-- When the network returns (the `online` event, or a retry timer), queued photos are sent automatically and the answer appears.
-- A banner tells the farmer when they are offline.
+Endpoints: `POST /api/recommend`, `POST /api/guide`, `POST /api/diagnose`, `POST /api/supply`, `POST /api/buyer`, `GET /api/market`, `GET /api/weather`.
 
 ## Tech
 
-- Frontend: plain HTML, CSS and JavaScript (no framework, about 15 KB), service worker, IndexedDB, canvas for image shrinking
-- Backend: Node.js, no dependencies (`http` and built-in `fetch`)
-- AI: Google Gemini (`gemini-2.5-flash`, configurable with `GEMINI_MODEL`) vision with JSON output
-- Hosting: Render free tier
+Plain HTML, CSS and JavaScript, service worker, IndexedDB. Node.js with no dependencies. Google Gemini (`gemini-2.5-flash`, set with `GEMINI_MODEL`). Open-Meteo for weather. Render free tier for hosting.
 
 ## Run locally
 
 ```
 GEMINI_API_KEY=your_key node server.js
-# open http://localhost:3000
 ```
+Open http://localhost:3000
 
-## Limits (honest)
+## Implemented vs pending
 
-This is guidance from an AI model, not a lab test. Low confidence answers are labelled. For heavy damage the app tells the farmer to contact an expert. Next steps: more Bihar crops tuned prompts (paddy, wheat, maize, litchi, makhana), voice answers in Hindi, SMS or WhatsApp delivery, and a local pesticide dose database checked by agriculture officers.
+Implemented now:
+- Farmer land form and AI crop recommendations with all 13 requested fields (schemes shown only as "check with the district office")
+- Crop comparison table
+- Weekly crop-specific guide, tick-off tasks, progress dashboard, multiple crops, "due now" week highlight
+- Crop Doctor with uncertainty and safety wording, offline photo queue
+- Farmer supply and buyer requirement entry, grade-aware matching, combined quantity across districts, planned logistics steps
+- Weather for a district; official source links
+- English and Hindi
+
+Pending (not built, not claimed):
+- Accounts and login, separate farmer, buyer, collection-centre and admin roles (this version has one open board, in-memory, resets on restart)
+- Live AGMARKNET and e-NAM prices, scheme and subsidy feed, news and research feeds, district and crop personalized alerts
+- Push, SMS or WhatsApp reminders
+- Collection centre, inspection, grading, packaging, storage, transport and delivery tracking, payment and transaction records
+- Real farmer records database, multiple fields per farmer
+- Export module (buyer discovery, quality rules, APEDA, phytosanitary). Export compliance would never be automated.
+- Verified agronomy review of AI guides by KVK or university experts before real use
+
+## Limits
+
+AI guidance is not a lab test or official advice. Always confirm costs, doses and schemes with the local KVK or agriculture officer.
