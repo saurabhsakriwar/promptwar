@@ -37,7 +37,7 @@ Endpoints: `POST /api/recommend`, `POST /api/guide`, `POST /api/diagnose`, `POST
 
 ## Tech
 
-Plain HTML, CSS and JavaScript, service worker, IndexedDB. Node.js with no dependencies. Google Gemini (`gemini-2.5-flash`, set with `GEMINI_MODEL`). Open-Meteo for weather. Render free tier for hosting.
+Plain HTML, CSS and JavaScript, service worker, IndexedDB. Node.js with no dependencies. Google Gemini (`gemini-3.5-flash-lite`, set with `GEMINI_MODEL`). Open-Meteo for weather. Render free tier for hosting.
 
 ## Run locally
 

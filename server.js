@@ -6,7 +6,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const PUB = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.css': 'text/css', '.webmanifest': 'application/manifest+json' };
@@ -20,7 +20,7 @@ async function gemini(parts, maxTokens = 8192) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
     body: JSON.stringify({ contents: [{ parts }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: maxTokens, thinkingConfig: { thinkingBudget: 0 } } })
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: maxTokens } })
   });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { console.error('gemini', r.status, JSON.stringify(data).slice(0, 300)); throw Object.assign(new Error('busy'), { code: 502 }); }
